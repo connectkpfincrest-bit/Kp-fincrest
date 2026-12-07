@@ -38,6 +38,54 @@
       border-radius: 3px;
     }
 
+    /* Auto-Sliding Major Services Marquee */
+    .kp-marquee-wrapper {
+      overflow: hidden;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 12px 0;
+      position: relative;
+    }
+    .kp-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: kpSlideLeft 28s linear infinite;
+    }
+    .kp-marquee-wrapper:hover .kp-marquee-track {
+      animation-play-state: paused;
+    }
+    .kp-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 28px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #f8fafc;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .kp-marquee-item:hover {
+      color: #f3d078;
+    }
+    .kp-marquee-item i {
+      color: #d4af37;
+      font-size: 15px;
+    }
+    .kp-marquee-sep {
+      color: #d4af37;
+      opacity: 0.65;
+      font-weight: 700;
+    }
+    @keyframes kpSlideLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Clean 3-Column Icon Box Grid & Modal Styles */
     .kp-services-grid {
       display: grid;
@@ -278,6 +326,39 @@
       </a>
     </div>
   </header>
+
+  <!-- Auto-Sliding Major Services Strip -->
+  <div class="kp-marquee-wrapper" aria-label="Major Services Highlight">
+    <div class="kp-marquee-track">
+      <!-- Set 1 -->
+      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-marquee-item"><i class="fa-solid fa-file-invoice-dollar"></i> <strong>INCOME TAX RETURN (ITR)</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('GST Returns')" class="kp-marquee-item"><i class="fa-solid fa-receipt"></i> <strong>GST REGISTRATION & RETURNS</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i> <strong>TAX & STATUTORY AUDIT</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-marquee-item"><i class="fa-solid fa-percent"></i> <strong>TDS & TCS COMPLIANCE</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-marquee-item"><i class="fa-solid fa-money-check-dollar"></i> <strong>PAYROLL, PF & ESIC</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-marquee-item"><i class="fa-solid fa-book-open"></i> <strong>ACCOUNT WRITING & MIS REPORTS</strong></a>
+      <span class="kp-marquee-sep">•</span>
+
+      <!-- Set 2 (Duplicate for Seamless Infinite Slide) -->
+      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-marquee-item"><i class="fa-solid fa-file-invoice-dollar"></i> <strong>INCOME TAX RETURN (ITR)</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('GST Returns')" class="kp-marquee-item"><i class="fa-solid fa-receipt"></i> <strong>GST REGISTRATION & RETURNS</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i> <strong>TAX & STATUTORY AUDIT</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-marquee-item"><i class="fa-solid fa-percent"></i> <strong>TDS & TCS COMPLIANCE</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-marquee-item"><i class="fa-solid fa-money-check-dollar"></i> <strong>PAYROLL, PF & ESIC</strong></a>
+      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-marquee-item"><i class="fa-solid fa-book-open"></i> <strong>ACCOUNT WRITING & MIS REPORTS</strong></a>
+      <span class="kp-marquee-sep">•</span>
+    </div>
+  </div>
 
   <!-- Hero Section -->
   <section id="home" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
