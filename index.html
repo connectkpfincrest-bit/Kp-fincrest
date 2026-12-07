@@ -38,36 +38,22 @@
       border-radius: 3px;
     }
 
-    /* Woody Blocks & Hand-Finger Gravity Drop Stage */
+    /* Fast Woody Blocks Gravity Drop Stage (All Services, No Hand) */
     .kp-wood-stage {
       background: radial-gradient(circle at top, #1e293b 0%, #020617 100%);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 18px 16px 34px;
+      padding: 22px 16px 34px;
       position: relative;
       overflow: hidden;
     }
-    .kp-hand-dropper {
-      width: 140px;
-      height: 110px;
-      margin: 0 auto -8px;
-      position: relative;
-      z-index: 20;
-      animation: kpHandPinch 0.85s ease-in-out 7;
-      transform-origin: top center;
-    }
-    @keyframes kpHandPinch {
-      0%, 100% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(6px) scale(0.97); }
-      70% { transform: translateY(-3px) scale(1.02); }
-    }
     .kp-wood-stack {
-      max-width: 440px;
+      max-width: 520px;
       margin: 0 auto;
       display: flex;
       flex-direction: column-reverse;
       align-items: center;
       gap: 6px;
-      padding: 26px 14px 16px;
+      padding: 18px 14px 16px;
       border-bottom: 5px solid #8c5a2b;
       border-radius: 0 0 12px 12px;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.85) 100%);
@@ -77,8 +63,7 @@
     }
     .kp-wood-block {
       width: 100%;
-      max-width: 340px;
-      /* Realistic Natural Wood Grain & 3D Bevel */
+      max-width: 440px;
       background:
         repeating-linear-gradient(
           90deg,
@@ -89,14 +74,14 @@
         ),
         linear-gradient(180deg, #ebd0a3 0%, #d8ae73 48%, #c29152 100%);
       border: 1px solid #f5deb3;
-      border-bottom: 5px solid #8c5a2b;
+      border-bottom: 4px solid #8c5a2b;
       border-right: 3px solid #9c6633;
       border-radius: 7px;
-      padding: 11px 18px;
+      padding: 9px 16px;
       color: #2c1808;
       font-weight: 800;
-      font-size: 14.5px;
-      letter-spacing: 0.9px;
+      font-size: 13px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       text-align: center;
       text-shadow: 0 1px 0 rgba(255, 248, 231, 0.75);
@@ -104,15 +89,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.5);
       opacity: 0;
-      transform: translateY(-240px) scale(0.92);
-      animation: kpWoodBounceDrop 0.8s cubic-bezier(0.25, 1.35, 0.45, 1) forwards;
+      transform: translateY(-220px) scale(0.94);
+      animation: kpWoodBounceDrop 0.45s cubic-bezier(0.25, 1.3, 0.45, 1) forwards;
       transition: transform 0.2s ease, filter 0.2s ease;
     }
     .kp-wood-block:nth-child(odd) {
-      max-width: 325px;
+      max-width: 420px;
       background:
         repeating-linear-gradient(
           90deg,
@@ -124,23 +108,20 @@
         linear-gradient(180deg, #e5c490 0%, #cfa163 50%, #b88446 100%);
     }
     .kp-wood-block:hover {
-      filter: brightness(1.07);
+      filter: brightness(1.08);
       box-shadow: 0 10px 22px rgba(212, 175, 55, 0.4);
     }
     @keyframes kpWoodBounceDrop {
       0% {
         opacity: 0;
-        transform: translateY(-230px) rotate(-3deg) scale(0.92);
+        transform: translateY(-220px) rotate(-2deg) scale(0.94);
       }
-      55% {
+      60% {
         opacity: 1;
-        transform: translateY(8px) rotate(1deg) scale(1.01);
+        transform: translateY(6px) rotate(0.6deg) scale(1.01);
       }
-      72% {
-        transform: translateY(-10px) rotate(-0.6deg) scale(0.99);
-      }
-      86% {
-        transform: translateY(3px) rotate(0.2deg) scale(1);
+      80% {
+        transform: translateY(-6px) rotate(-0.3deg) scale(0.995);
       }
       100% {
         opacity: 1;
@@ -149,12 +130,12 @@
     }
     @media (max-width: 640px) {
       .kp-wood-block {
-        max-width: 295px;
-        font-size: 13px;
-        padding: 10px 14px;
+        max-width: 320px;
+        font-size: 11.5px;
+        padding: 8px 12px;
       }
       .kp-wood-block:nth-child(odd) {
-        max-width: 280px;
+        max-width: 305px;
       }
     }
 
@@ -399,37 +380,15 @@
     </div>
   </header>
 
-  <!-- Hand-Dropped Woody Blocks Stage (GST, ITR, Audit, Payroll, Statutory Audit, Transfer Pricing, Account Writing) -->
-  <section class="kp-wood-stage" aria-label="Core Services Woody Stack">
-    <div class="max-w-3xl mx-auto text-center mb-2 flex items-center justify-center gap-3">
+  <!-- Fast Woody Blocks Gravity Drop Stack (All Services, No Hand) -->
+  <section class="kp-wood-stage" aria-label="All Services Woody Stack">
+    <div class="max-w-3xl mx-auto text-center mb-3 flex items-center justify-center gap-3">
       <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">
-        Core Pillars • Tap Any Block to Enquire
+        Our Services Stack • Tap Any Block to Enquire
       </span>
       <button type="button" onclick="replayWoodDrop()" class="text-[11px] px-2.5 py-0.5 rounded-full border gold-border bg-slate-900/90 text-amber-300 hover:bg-slate-800 transition">
         <i class="fa-solid fa-rotate-right mr-1"></i>Replay
       </button>
-    </div>
-
-    <!-- Illustrated Hand Dropping Blocks from Top -->
-    <div id="kpHandDropper" class="kp-hand-dropper" aria-hidden="true">
-      <svg viewBox="0 0 180 140" class="w-full h-full drop-shadow-xl">
-        <defs>
-          <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f5c6a5"/>
-            <stop offset="60%" stop-color="#e2a37b"/>
-            <stop offset="100%" stop-color="#c68158"/>
-          </linearGradient>
-        </defs>
-        <!-- Wrist & Palm coming from top -->
-        <path d="M58,0 L124,0 L128,44 C130,58 122,70 110,74 L72,74 C58,70 52,56 54,42 Z" fill="url(#skinGrad)"/>
-        <!-- Curled Back Fingers -->
-        <rect x="98" y="54" width="24" height="34" rx="11" fill="#d4926a" stroke="#b5724c" stroke-width="1.5"/>
-        <rect x="112" y="48" width="20" height="30" rx="10" fill="#c7835b" stroke="#a6643f" stroke-width="1.5"/>
-        <!-- Thumb (Left Pinching Finger) -->
-        <path d="M62,48 C46,62 44,86 58,104 C64,111 74,108 75,99 C76,89 67,80 72,66 Z" fill="url(#skinGrad)" stroke="#b5724c" stroke-width="1.5"/>
-        <!-- Index Finger (Right Pinching Finger) -->
-        <path d="M96,52 C110,66 112,90 100,106 C94,113 84,109 84,100 C84,89 92,80 86,66 Z" fill="url(#skinGrad)" stroke="#b5724c" stroke-width="1.5"/>
-      </svg>
     </div>
 
     <!-- Woody Blocks Stack -->
@@ -807,33 +766,18 @@
       }
     ];
 
-    // Render Hand-Dropped Woody Blocks (7 Specified Services, No Numbers)
+    // Render Fast Woody Blocks Drop (All 19 Core Services, No Hand, No Numbers)
     const kpWoodStack = document.getElementById("kpWoodStack");
-    const kpHandDropper = document.getElementById("kpHandDropper");
-    const woodPillars = [
-      { label: "ACCOUNT WRITING SERVICE", select: "Account Writing Services" },
-      { label: "TRANSFER PRICING", select: "Transfer Pricing" },
-      { label: "STATUTORY AUDIT", select: "Statutory Audit" },
-      { label: "PAYROLL", select: "Payroll Working" },
-      { label: "AUDIT", select: "Tax Audit" },
-      { label: "ITR", select: "Income Tax Return" },
-      { label: "GST", select: "GST Returns" }
-    ];
-
     function renderWoodDrop() {
       kpWoodStack.innerHTML = "";
-      if (kpHandDropper) {
-        kpHandDropper.style.animation = "none";
-        kpHandDropper.offsetHeight;
-        kpHandDropper.style.animation = "kpHandPinch 0.8s ease-in-out 7";
-      }
-      woodPillars.forEach((item, idx) => {
+      const coreServices = kpServicesData.filter(s => s.dropdownValue !== "Other");
+      coreServices.forEach((service, idx) => {
         const block = document.createElement("a");
         block.href = "#contact";
         block.className = "kp-wood-block";
-        block.style.animationDelay = `${idx * 0.75}s`;
-        block.onclick = () => selectService(item.select);
-        block.innerText = item.label;
+        block.style.animationDelay = `${idx * 0.14}s`;
+        block.onclick = () => selectService(service.dropdownValue);
+        block.innerText = service.title;
         kpWoodStack.appendChild(block);
       });
     }
