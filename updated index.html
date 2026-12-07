@@ -38,52 +38,94 @@
       border-radius: 3px;
     }
 
-    /* Auto-Sliding Major Services Marquee */
+    /* Auto-Sliding Square Picture-Style Service Cards */
     .kp-marquee-wrapper {
       overflow: hidden;
       width: 100%;
-      background: rgba(15, 23, 42, 0.92);
+      background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 12px 0;
+      padding: 22px 0;
       position: relative;
     }
     .kp-marquee-track {
       display: flex;
+      gap: 20px;
       width: max-content;
-      animation: kpSlideLeft 28s linear infinite;
+      animation: kpSlideLeft 32s linear infinite;
     }
     .kp-marquee-wrapper:hover .kp-marquee-track {
       animation-play-state: paused;
     }
-    .kp-marquee-item {
-      display: inline-flex;
+    .kp-slide-square {
+      width: 175px;
+      height: 175px;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 16px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 0 28px;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: #f8fafc;
-      white-space: nowrap;
+      justify-content: center;
+      text-align: center;
       text-decoration: none;
-      transition: color 0.2s ease;
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.65);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .kp-marquee-item:hover {
+    .kp-slide-square:hover {
+      transform: translateY(-4px);
+      border-color: #f3d078;
+      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.2);
+    }
+    .kp-square-pic {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.22), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.12);
+    }
+    .kp-square-pic i {
+      font-size: 30px;
       color: #f3d078;
     }
-    .kp-marquee-item i {
-      color: #d4af37;
-      font-size: 15px;
-    }
-    .kp-marquee-sep {
-      color: #d4af37;
-      opacity: 0.65;
+    .kp-square-title {
+      font-size: 13px;
       font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.35;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+    .kp-slide-square:hover .kp-square-title {
+      color: #f3d078;
     }
     @keyframes kpSlideLeft {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
+    }
+    @media (max-width: 640px) {
+      .kp-slide-square {
+        width: 150px;
+        height: 150px;
+        padding: 12px 10px;
+      }
+      .kp-square-pic {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 10px;
+      }
+      .kp-square-pic i {
+        font-size: 24px;
+      }
+      .kp-square-title {
+        font-size: 11.5px;
+      }
     }
 
     /* Clean 3-Column Icon Box Grid & Modal Styles */
@@ -327,36 +369,60 @@
     </div>
   </header>
 
-  <!-- Auto-Sliding Major Services Strip -->
-  <div class="kp-marquee-wrapper" aria-label="Major Services Highlight">
+  <!-- Auto-Sliding Square Picture Cards for Major Services -->
+  <div class="kp-marquee-wrapper" aria-label="Major Services Showcase">
     <div class="kp-marquee-track">
       <!-- Set 1 -->
-      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-marquee-item"><i class="fa-solid fa-file-invoice-dollar"></i> <strong>INCOME TAX RETURN (ITR)</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('GST Returns')" class="kp-marquee-item"><i class="fa-solid fa-receipt"></i> <strong>GST REGISTRATION & RETURNS</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i> <strong>TAX & STATUTORY AUDIT</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-marquee-item"><i class="fa-solid fa-percent"></i> <strong>TDS & TCS COMPLIANCE</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-marquee-item"><i class="fa-solid fa-money-check-dollar"></i> <strong>PAYROLL, PF & ESIC</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-marquee-item"><i class="fa-solid fa-book-open"></i> <strong>ACCOUNT WRITING & MIS REPORTS</strong></a>
-      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
+      </a>
+      <a href="#contact" onclick="selectService('GST Returns')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
+        <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
+      </a>
+      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
+      </a>
+      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
+        <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
+      </a>
+      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
+        <span class="kp-square-title">PAYROLL, PF & ESIC</span>
+      </a>
+      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
+        <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
+      </a>
 
       <!-- Set 2 (Duplicate for Seamless Infinite Slide) -->
-      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-marquee-item"><i class="fa-solid fa-file-invoice-dollar"></i> <strong>INCOME TAX RETURN (ITR)</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('GST Returns')" class="kp-marquee-item"><i class="fa-solid fa-receipt"></i> <strong>GST REGISTRATION & RETURNS</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i> <strong>TAX & STATUTORY AUDIT</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-marquee-item"><i class="fa-solid fa-percent"></i> <strong>TDS & TCS COMPLIANCE</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-marquee-item"><i class="fa-solid fa-money-check-dollar"></i> <strong>PAYROLL, PF & ESIC</strong></a>
-      <span class="kp-marquee-sep">•</span>
-      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-marquee-item"><i class="fa-solid fa-book-open"></i> <strong>ACCOUNT WRITING & MIS REPORTS</strong></a>
-      <span class="kp-marquee-sep">•</span>
+      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
+      </a>
+      <a href="#contact" onclick="selectService('GST Returns')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
+        <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
+      </a>
+      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
+      </a>
+      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
+        <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
+      </a>
+      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
+        <span class="kp-square-title">PAYROLL, PF & ESIC</span>
+      </a>
+      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-slide-square">
+        <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
+        <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
+      </a>
     </div>
   </div>
 
