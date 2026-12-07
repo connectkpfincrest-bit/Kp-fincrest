@@ -38,93 +38,96 @@
       border-radius: 3px;
     }
 
-    /* Auto-Sliding Square Picture-Style Service Cards */
-    .kp-marquee-wrapper {
-      overflow: hidden;
-      width: 100%;
-      background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+    /* 3D Blue & Gold Gravity Drop Stack Section */
+    .kp-drop-stage {
+      background: radial-gradient(circle at top, #1e293b 0%, #020617 100%);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 22px 0;
+      padding: 28px 16px 34px;
       position: relative;
+      overflow: hidden;
     }
-    .kp-marquee-track {
+    .kp-stack-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
       display: flex;
-      gap: 20px;
-      width: max-content;
-      animation: kpSlideLeft 32s linear infinite;
-    }
-    .kp-marquee-wrapper:hover .kp-marquee-track {
-      animation-play-state: paused;
-    }
-    .kp-slide-square {
-      width: 175px;
-      height: 175px;
-      flex-shrink: 0;
-      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 16px;
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
+      flex-direction: column-reverse;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.65);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      gap: 7px;
+      padding: 14px 12px 18px;
+      border-bottom: 3px solid #d4af37;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.85) 100%);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      min-height: 220px;
     }
-    .kp-slide-square:hover {
-      transform: translateY(-4px);
-      border-color: #f3d078;
-      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.2);
-    }
-    .kp-square-pic {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
-      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.22), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.12);
-    }
-    .kp-square-pic i {
-      font-size: 30px;
-      color: #f3d078;
-    }
-    .kp-square-title {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      line-height: 1.35;
+    .kp-drop-block {
+      width: 100%;
+      max-width: 470px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 60%, #172554 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-bottom: 4px solid #b48a1e;
+      border-radius: 8px;
+      padding: 9px 16px;
       color: #f8fafc;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(243, 208, 120, 0.35);
+      opacity: 0;
+      transform: translateY(-280px) scale(0.95);
+      animation: kpGravityDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
-    .kp-slide-square:hover .kp-square-title {
+    .kp-drop-block:nth-child(even) {
+      max-width: 445px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
+    }
+    .kp-drop-block.kp-highlight-block {
+      background: linear-gradient(135deg, #f3d078 0%, #d4af37 50%, #aa7c11 100%);
+      color: #020617;
+      border-color: #fef08a;
+      border-bottom-color: #78350f;
+    }
+    .kp-drop-block.kp-highlight-block i {
+      color: #020617;
+    }
+    .kp-drop-block:hover {
+      border-color: #f3d078;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+      filter: brightness(1.12);
+    }
+    .kp-drop-block i {
       color: #f3d078;
+      font-size: 14px;
     }
-    @keyframes kpSlideLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes kpGravityDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-280px) rotate(-2deg);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(6px) rotate(0.5deg);
+      }
+      85% {
+        transform: translateY(-3px) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
     }
     @media (max-width: 640px) {
-      .kp-slide-square {
-        width: 150px;
-        height: 150px;
-        padding: 12px 10px;
-      }
-      .kp-square-pic {
-        width: 56px;
-        height: 56px;
-        margin-bottom: 10px;
-      }
-      .kp-square-pic i {
-        font-size: 24px;
-      }
-      .kp-square-title {
+      .kp-drop-block {
         font-size: 11.5px;
+        padding: 8px 12px;
       }
     }
 
@@ -369,62 +372,19 @@
     </div>
   </header>
 
-  <!-- Auto-Sliding Square Picture Cards for Major Services -->
-  <div class="kp-marquee-wrapper" aria-label="Major Services Showcase">
-    <div class="kp-marquee-track">
-      <!-- Set 1 -->
-      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-        <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
-      </a>
-      <a href="#contact" onclick="selectService('GST Returns')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
-        <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
-      </a>
-      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-        <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
-      </a>
-      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
-        <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
-      </a>
-      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
-        <span class="kp-square-title">PAYROLL, PF & ESIC</span>
-      </a>
-      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
-        <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
-      </a>
-
-      <!-- Set 2 (Duplicate for Seamless Infinite Slide) -->
-      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-        <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
-      </a>
-      <a href="#contact" onclick="selectService('GST Returns')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
-        <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
-      </a>
-      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-        <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
-      </a>
-      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
-        <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
-      </a>
-      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
-        <span class="kp-square-title">PAYROLL, PF & ESIC</span>
-      </a>
-      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
-        <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
-      </a>
+  <!-- 3D Blue & Gold Gravity Drop Stack of All Services -->
+  <section class="kp-drop-stage" aria-label="Services Gravity Stack">
+    <div class="max-w-4xl mx-auto text-center mb-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">
+        <i class="fa-solid fa-layer-group mr-1.5"></i>Complete Compliance Stack • Tap Any Block to Enquire
+      </span>
+      <button type="button" onclick="replayServiceDrop()" class="text-[11px] px-3 py-1 rounded-full border gold-border bg-slate-900/90 text-amber-300 hover:bg-slate-800 transition">
+        <i class="fa-solid fa-rotate-right mr-1"></i>Replay Drop
+      </button>
     </div>
-  </div>
+
+    <div id="kpStackWrapper" class="kp-stack-wrapper"></div>
+  </section>
 
   <!-- Hero Section -->
   <section id="home" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
@@ -796,6 +756,26 @@
         highlights: "Includes: Udyam registration, custom compliance support, and tailored advisory."
       }
     ];
+
+    // Render 3D Blue & Gold Gravity Drop Stack (All 19 Core Services, No Numbers)
+    const stackWrapper = document.getElementById("kpStackWrapper");
+    function renderServiceDropStack() {
+      stackWrapper.innerHTML = "";
+      const coreServices = kpServicesData.filter(s => s.dropdownValue !== "Other");
+      coreServices.forEach((service, idx) => {
+        const block = document.createElement("a");
+        block.href = "#contact";
+        block.className = "kp-drop-block" + (service.title === "Statutory Audit" || service.title === "GST Returns" || service.title === "Income Tax Return" ? " kp-highlight-block" : "");
+        block.style.animationDelay = `${idx * 0.16}s`;
+        block.onclick = () => selectService(service.dropdownValue);
+        block.innerHTML = `<i class="${service.icon}"></i><span>${service.title}</span>`;
+        stackWrapper.appendChild(block);
+      });
+    }
+    function replayServiceDrop() {
+      renderServiceDropStack();
+    }
+    renderServiceDropStack();
 
     const kpWhatsappNumber = "918530306238";
     const gridContainer = document.getElementById("kpServicesGrid");
