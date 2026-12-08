@@ -38,23 +38,35 @@
       border-radius: 3px;
     }
 
-    /* Auto-Sliding Square Picture-Style Service Cards */
+    /* Auto-Sliding + Manual Scrollable Square Service Cards */
     .kp-marquee-wrapper {
-      overflow: hidden;
       width: 100%;
       background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
       padding: 22px 0;
       position: relative;
     }
+    .kp-marquee-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      width: 100%;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+      cursor: grab;
+      user-select: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .kp-marquee-viewport::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+    .kp-marquee-viewport.dragging {
+      cursor: grabbing;
+    }
     .kp-marquee-track {
       display: flex;
       gap: 20px;
       width: max-content;
-      animation: kpSlideLeft 32s linear infinite;
-    }
-    .kp-marquee-wrapper:hover .kp-marquee-track {
-      animation-play-state: paused;
+      padding: 4px 16px;
     }
     .kp-slide-square {
       width: 175px;
@@ -105,10 +117,37 @@
     .kp-slide-square:hover .kp-square-title {
       color: #f3d078;
     }
-    @keyframes kpSlideLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+
+    /* Manual Arrow Controls */
+    .kp-slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: #f3d078;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      transition: all 0.2s ease;
     }
+    .kp-slider-btn:hover {
+      background: #d4af37;
+      color: #020617;
+    }
+    .kp-slider-btn.prev {
+      left: 10px;
+    }
+    .kp-slider-btn.next {
+      right: 10px;
+    }
+
     @media (max-width: 640px) {
       .kp-slide-square {
         width: 150px;
@@ -125,6 +164,11 @@
       }
       .kp-square-title {
         font-size: 11.5px;
+      }
+      .kp-slider-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
       }
     }
 
@@ -369,61 +413,71 @@
     </div>
   </header>
 
-  <!-- Auto-Sliding Square Picture Cards for Major Services -->
+  <!-- Auto-Sliding + Manual Swipeable Square Picture Cards -->
   <div class="kp-marquee-wrapper" aria-label="Major Services Showcase">
-    <div class="kp-marquee-track">
-      <!-- Set 1 -->
-      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-        <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
-      </a>
-      <a href="#contact" onclick="selectService('GST Returns')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
-        <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
-      </a>
-      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-        <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
-      </a>
-      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
-        <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
-      </a>
-      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
-        <span class="kp-square-title">PAYROLL, PF & ESIC</span>
-      </a>
-      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
-        <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
-      </a>
+    <button type="button" class="kp-slider-btn prev" onclick="stepSlider(-210)" aria-label="Previous Services">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
 
-      <!-- Set 2 (Duplicate for Seamless Infinite Slide) -->
-      <a href="#contact" onclick="selectService('Income Tax Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-        <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
-      </a>
-      <a href="#contact" onclick="selectService('GST Returns')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
-        <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
-      </a>
-      <a href="#contact" onclick="selectService('Tax Audit')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-        <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
-      </a>
-      <a href="#contact" onclick="selectService('TDS Filing Return')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
-        <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
-      </a>
-      <a href="#contact" onclick="selectService('Payroll Working')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
-        <span class="kp-square-title">PAYROLL, PF & ESIC</span>
-      </a>
-      <a href="#contact" onclick="selectService('Account Writing Services')" class="kp-slide-square">
-        <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
-        <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
-      </a>
+    <div class="kp-marquee-viewport" id="kpMarqueeViewport">
+      <div class="kp-marquee-track" id="kpMarqueeTrack">
+        <!-- Set 1 -->
+        <a href="#contact" onclick="handleCardClick(event, 'Income Tax Return')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'GST Returns')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
+          <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'Tax Audit')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'TDS Filing Return')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
+          <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'Payroll Working')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
+          <span class="kp-square-title">PAYROLL, PF & ESIC</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'Account Writing Services')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
+          <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
+        </a>
+
+        <!-- Set 2 (Duplicate for Seamless Infinite Slide) -->
+        <a href="#contact" onclick="handleCardClick(event, 'Income Tax Return')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <span class="kp-square-title">INCOME TAX RETURN (ITR)</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'GST Returns')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-receipt"></i></div>
+          <span class="kp-square-title">GST REGISTRATION & RETURNS</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'Tax Audit')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <span class="kp-square-title">TAX & STATUTORY AUDIT</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'TDS Filing Return')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-percent"></i></div>
+          <span class="kp-square-title">TDS & TCS COMPLIANCE</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'Payroll Working')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-money-check-dollar"></i></div>
+          <span class="kp-square-title">PAYROLL, PF & ESIC</span>
+        </a>
+        <a href="#contact" onclick="handleCardClick(event, 'Account Writing Services')" class="kp-slide-square" draggable="false">
+          <div class="kp-square-pic"><i class="fa-solid fa-book-open"></i></div>
+          <span class="kp-square-title">ACCOUNT WRITING & MIS</span>
+        </a>
+      </div>
     </div>
+
+    <button type="button" class="kp-slider-btn next" onclick="stepSlider(210)" aria-label="Next Services">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
   </div>
 
   <!-- Hero Section -->
@@ -652,6 +706,111 @@
       mobileServicesList.classList.toggle('hidden');
       mobileServicesIcon.classList.toggle('rotate-180');
     });
+
+    // Auto-Slide + Manual Swipe / Drag / Arrow Controller
+    const marqueeViewport = document.getElementById('kpMarqueeViewport');
+    const marqueeTrack = document.getElementById('kpMarqueeTrack');
+    let isAutoPaused = false;
+    let isDragging = false;
+    let hasDragged = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let resumeTimer = null;
+
+    function pauseTemporarily(delay = 2000) {
+      isAutoPaused = true;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        if (!isDragging) isAutoPaused = false;
+      }, delay);
+    }
+
+    function normalizeLoopScroll() {
+      const halfWidth = marqueeTrack.scrollWidth / 2;
+      if (halfWidth <= 0) return;
+      if (marqueeViewport.scrollLeft >= halfWidth) {
+        marqueeViewport.scrollLeft -= halfWidth;
+      } else if (marqueeViewport.scrollLeft <= 0) {
+        marqueeViewport.scrollLeft += halfWidth;
+      }
+    }
+
+    function autoSlideLoop() {
+      if (!isAutoPaused && !isDragging) {
+        marqueeViewport.scrollLeft += 0.8;
+        normalizeLoopScroll();
+      }
+      requestAnimationFrame(autoSlideLoop);
+    }
+    requestAnimationFrame(autoSlideLoop);
+
+    // Arrow Buttons Step
+    function stepSlider(offset) {
+      pauseTemporarily(2500);
+      const halfWidth = marqueeTrack.scrollWidth / 2;
+      if (marqueeViewport.scrollLeft + offset < 0) {
+        marqueeViewport.scrollLeft += halfWidth;
+      }
+      marqueeViewport.scrollBy({ left: offset, behavior: 'smooth' });
+      setTimeout(normalizeLoopScroll, 450);
+    }
+
+    // Mouse Drag Support (Desktop)
+    marqueeViewport.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      hasDragged = false;
+      isAutoPaused = true;
+      marqueeViewport.classList.add('dragging');
+      startX = e.pageX - marqueeViewport.offsetLeft;
+      scrollStart = marqueeViewport.scrollLeft;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const x = e.pageX - marqueeViewport.offsetLeft;
+      const walk = x - startX;
+      if (Math.abs(walk) > 5) hasDragged = true;
+      marqueeViewport.scrollLeft = scrollStart - walk;
+      normalizeLoopScroll();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      marqueeViewport.classList.remove('dragging');
+      pauseTemporarily(1500);
+    });
+
+    // Touch & Trackpad Manual Scroll Support (Mobile & Laptop)
+    marqueeViewport.addEventListener('touchstart', () => {
+      isAutoPaused = true;
+      clearTimeout(resumeTimer);
+    }, { passive: true });
+
+    marqueeViewport.addEventListener('touchend', () => {
+      pauseTemporarily(1800);
+    }, { passive: true });
+
+    marqueeViewport.addEventListener('scroll', () => {
+      normalizeLoopScroll();
+    }, { passive: true });
+
+    marqueeViewport.addEventListener('mouseenter', () => {
+      isAutoPaused = true;
+    });
+
+    marqueeViewport.addEventListener('mouseleave', () => {
+      if (!isDragging) isAutoPaused = false;
+    });
+
+    function handleCardClick(e, serviceName) {
+      if (hasDragged) {
+        e.preventDefault();
+        hasDragged = false;
+        return;
+      }
+      selectService(serviceName);
+    }
 
     // Complete Service Data
     const kpServicesData = [
