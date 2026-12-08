@@ -50,14 +50,15 @@
       overflow-x: auto;
       overflow-y: hidden;
       width: 100%;
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none; /* IE/Edge */
+      scroll-behavior: auto !important;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       cursor: grab;
       user-select: none;
       -webkit-overflow-scrolling: touch;
     }
     .kp-marquee-viewport::-webkit-scrollbar {
-      display: none; /* Chrome/Safari */
+      display: none;
     }
     .kp-marquee-viewport.dragging {
       cursor: grabbing;
@@ -707,9 +708,10 @@
       mobileServicesIcon.classList.toggle('rotate-180');
     });
 
-    // Auto-Slide + Manual Swipe / Drag / Arrow Controller
+    // Continuous Auto-Slide + Manual Swipe / Drag / Arrow Controller
     const marqueeViewport = document.getElementById('kpMarqueeViewport');
     const marqueeTrack = document.getElementById('kpMarqueeTrack');
+    let exactScroll = 0;
     let isAutoPaused = false;
     let isDragging = false;
     let hasDragged = false;
@@ -717,11 +719,14 @@
     let scrollStart = 0;
     let resumeTimer = null;
 
-    function pauseTemporarily(delay = 2000) {
+    function pauseTemporarily(delay = 1500) {
       isAutoPaused = true;
       clearTimeout(resumeTimer);
       resumeTimer = setTimeout(() => {
-        if (!isDragging) isAutoPaused = false;
+        if (!isDragging) {
+          exactScroll = marqueeViewport.scrollLeft;
+          isAutoPaused = false;
+        }
       }, delay);
     }
 
@@ -730,29 +735,40 @@
       if (halfWidth <= 0) return;
       if (marqueeViewport.scrollLeft >= halfWidth) {
         marqueeViewport.scrollLeft -= halfWidth;
-      } else if (marqueeViewport.scrollLeft <= 0) {
+        exactScroll = marqueeViewport.scrollLeft;
+      } else if (marqueeViewport.scrollLeft < 0) {
         marqueeViewport.scrollLeft += halfWidth;
+        exactScroll = marqueeViewport.scrollLeft;
       }
     }
 
     function autoSlideLoop() {
       if (!isAutoPaused && !isDragging) {
-        marqueeViewport.scrollLeft += 0.8;
-        normalizeLoopScroll();
+        exactScroll += 1.0;
+        const halfWidth = marqueeTrack.scrollWidth / 2;
+        if (halfWidth > 0 && exactScroll >= halfWidth) {
+          exactScroll -= halfWidth;
+        }
+        marqueeViewport.scrollLeft = exactScroll;
       }
       requestAnimationFrame(autoSlideLoop);
     }
     requestAnimationFrame(autoSlideLoop);
 
-    // Arrow Buttons Step
+    // Arrow Buttons Step (Manual Control)
     function stepSlider(offset) {
-      pauseTemporarily(2500);
+      pauseTemporarily(1800);
       const halfWidth = marqueeTrack.scrollWidth / 2;
-      if (marqueeViewport.scrollLeft + offset < 0) {
+      let target = marqueeViewport.scrollLeft + offset;
+      if (target < 0) {
         marqueeViewport.scrollLeft += halfWidth;
+        target = marqueeViewport.scrollLeft + offset;
+      } else if (target >= halfWidth) {
+        marqueeViewport.scrollLeft -= halfWidth;
+        target = marqueeViewport.scrollLeft + offset;
       }
-      marqueeViewport.scrollBy({ left: offset, behavior: 'smooth' });
-      setTimeout(normalizeLoopScroll, 450);
+      marqueeViewport.scrollLeft = target;
+      exactScroll = marqueeViewport.scrollLeft;
     }
 
     // Mouse Drag Support (Desktop)
@@ -772,13 +788,14 @@
       if (Math.abs(walk) > 5) hasDragged = true;
       marqueeViewport.scrollLeft = scrollStart - walk;
       normalizeLoopScroll();
+      exactScroll = marqueeViewport.scrollLeft;
     });
 
     window.addEventListener('mouseup', () => {
       if (!isDragging) return;
       isDragging = false;
       marqueeViewport.classList.remove('dragging');
-      pauseTemporarily(1500);
+      pauseTemporarily(1200);
     });
 
     // Touch & Trackpad Manual Scroll Support (Mobile & Laptop)
@@ -788,20 +805,16 @@
     }, { passive: true });
 
     marqueeViewport.addEventListener('touchend', () => {
-      pauseTemporarily(1800);
+      exactScroll = marqueeViewport.scrollLeft;
+      pauseTemporarily(1500);
     }, { passive: true });
 
     marqueeViewport.addEventListener('scroll', () => {
-      normalizeLoopScroll();
+      if (isAutoPaused || isDragging) {
+        normalizeLoopScroll();
+        exactScroll = marqueeViewport.scrollLeft;
+      }
     }, { passive: true });
-
-    marqueeViewport.addEventListener('mouseenter', () => {
-      isAutoPaused = true;
-    });
-
-    marqueeViewport.addEventListener('mouseleave', () => {
-      if (!isDragging) isAutoPaused = false;
-    });
 
     function handleCardClick(e, serviceName) {
       if (hasDragged) {
