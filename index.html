@@ -38,101 +38,88 @@
       border-radius: 3px;
     }
 
-    /* 3D Wooden Letter Cubes Stage (GST, TAX, TDS, ITR) */
+    /* Single Center Large Blue & Gold 3D Cube Tower Stage */
     .kp-cubes-stage {
       background: radial-gradient(circle at top, #1e293b 0%, #020617 100%);
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding: 26px 16px 38px;
+      padding: 24px 16px 36px;
       position: relative;
       overflow: hidden;
     }
-    .kp-towers-wrapper {
-      max-width: 680px;
+    .kp-single-pedestal {
+      max-width: 340px;
+      height: 335px;
       margin: 0 auto;
       display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 28px;
-      padding: 22px 16px 0;
-      border-bottom: 6px solid #7c4d25;
-      border-radius: 0 0 12px 12px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.85) 100%);
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.7);
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 16px 20px 0;
+      border-bottom: 5px solid #d4af37;
+      border-radius: 16px 16px 10px 10px;
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.75) 0%, rgba(2, 6, 23, 0.95) 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      border-left: 1px solid rgba(212, 175, 55, 0.25);
+      border-right: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(212, 175, 55, 0.06);
       position: relative;
+      overflow: hidden;
     }
-    .kp-word-tower {
+    .kp-active-tower {
       display: flex;
       flex-direction: column-reverse;
       align-items: center;
-      gap: 4px;
-      padding-bottom: 4px;
+      gap: 6px;
+      padding-bottom: 8px;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.25s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    .kp-word-tower:hover {
-      transform: translateY(-4px);
+    .kp-active-tower.fade-out {
+      opacity: 0;
+      transform: scale(0.88) translateY(12px);
     }
-    .kp-word-tower:hover .kp-wood-cube {
-      filter: brightness(1.07);
-      box-shadow:
-        0 10px 20px rgba(212, 175, 55, 0.35),
-        inset 0 2px 2px rgba(255, 255, 255, 0.65),
-        inset 0 -4px 6px rgba(92, 53, 18, 0.45);
-    }
-    .kp-wood-cube {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(120, 72, 28, 0.09) 0px,
-          rgba(120, 72, 28, 0.09) 2px,
-          transparent 2px,
-          transparent 8px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          rgba(145, 92, 42, 0.05) 0px,
-          rgba(145, 92, 42, 0.05) 1px,
-          transparent 1px,
-          transparent 6px
-        ),
-        linear-gradient(145deg, #edd2a4 0%, #d7ab6e 52%, #bd8949 100%);
-      border: 1.5px solid #f6e0b8;
-      border-bottom: 5px solid #855224;
-      border-right: 4px solid #99612e;
+    .kp-big-cube {
+      width: 90px;
+      height: 90px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 60%, #020617 100%);
+      border: 2px solid #d4af37;
+      border-bottom: 6px solid #9a7418;
+      border-right: 5px solid #b58c24;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 34px;
-      font-weight: 800;
-      color: #1f1207;
-      text-shadow: 0 1px 0 rgba(255, 248, 231, 0.75);
+      font-family: 'Cinzel', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #f3d078;
+      text-shadow: 0 3px 12px rgba(212, 175, 55, 0.45);
       box-shadow:
-        0 8px 16px rgba(0, 0, 0, 0.55),
-        inset 0 2px 2px rgba(255, 255, 255, 0.6),
-        inset 0 -3px 5px rgba(92, 53, 18, 0.35);
+        0 14px 26px rgba(0, 0, 0, 0.75),
+        inset 0 2px 3px rgba(243, 208, 120, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.65);
       opacity: 0;
-      transform: translateY(-230px) scale(0.92);
-      animation: kpCubeGravityDrop 0.48s cubic-bezier(0.24, 1.32, 0.44, 1) forwards;
+      transform: translateY(-320px) rotate(-6deg) scale(0.92);
+      animation: kpSingleCubeThrow 0.52s cubic-bezier(0.22, 1.32, 0.42, 1) forwards;
     }
-    .kp-wood-cube:nth-child(2) {
-      transform: translateY(-230px) rotate(1.5deg) scale(0.92);
+    .kp-active-tower:hover .kp-big-cube {
+      border-color: #f3d078;
+      box-shadow:
+        0 16px 32px rgba(212, 175, 55, 0.3),
+        inset 0 2px 4px rgba(243, 208, 120, 0.5);
     }
-    @keyframes kpCubeGravityDrop {
+    @keyframes kpSingleCubeThrow {
       0% {
         opacity: 0;
-        transform: translateY(-230px) rotate(-4deg) scale(0.92);
+        transform: translateY(-320px) rotate(-8deg) scale(0.9);
       }
       62% {
         opacity: 1;
-        transform: translateY(5px) rotate(1.2deg) scale(1.02);
+        transform: translateY(7px) rotate(1.8deg) scale(1.02);
       }
       82% {
-        transform: translateY(-6px) rotate(-0.8deg) scale(0.99);
+        transform: translateY(-7px) rotate(-1deg) scale(0.99);
       }
       100% {
         opacity: 1;
@@ -140,15 +127,14 @@
       }
     }
     @media (max-width: 640px) {
-      .kp-towers-wrapper {
-        gap: 12px;
-        padding: 18px 8px 0;
+      .kp-single-pedestal {
+        max-width: 300px;
+        height: 305px;
       }
-      .kp-wood-cube {
-        width: 54px;
-        height: 54px;
-        font-size: 26px;
-        border-radius: 8px;
+      .kp-big-cube {
+        width: 80px;
+        height: 80px;
+        font-size: 40px;
       }
     }
 
@@ -393,19 +379,16 @@
     </div>
   </header>
 
-  <!-- 3D Wooden Letter Cubes Drop Stage (GST -> TAX -> TDS -> ITR) -->
-  <section class="kp-cubes-stage" aria-label="Taxation Wooden Cubes Animation">
-    <div class="max-w-3xl mx-auto text-center mb-4 flex items-center justify-center gap-3">
-      <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">
-        GST • TAX • TDS • ITR — Tap Any Stack to Enquire
+  <!-- Sequential Single-Tower Blue & Gold 3D Cube Stage (GST -> TAX -> TDS -> ITR) -->
+  <section class="kp-cubes-stage" aria-label="Taxation 3D Cube Drop Showcase">
+    <div class="max-w-md mx-auto text-center mb-3">
+      <span id="kpCurrentStageLabel" class="text-[11px] uppercase tracking-[0.22em] text-amber-400 font-semibold">
+        Tap Stack to Enquire • GST
       </span>
-      <button type="button" onclick="replayCubeTowers()" class="text-[11px] px-2.5 py-0.5 rounded-full border gold-border bg-slate-900/90 text-amber-300 hover:bg-slate-800 transition">
-        <i class="fa-solid fa-rotate-right mr-1"></i>Replay
-      </button>
     </div>
 
-    <!-- 4 Vertical Letter Towers -->
-    <div id="kpTowersWrapper" class="kp-towers-wrapper"></div>
+    <!-- Single Center Pedestal -->
+    <div id="kpSinglePedestal" class="kp-single-pedestal"></div>
   </section>
 
   <!-- Hero Section -->
@@ -635,60 +618,67 @@
       mobileServicesIcon.classList.toggle('rotate-180');
     });
 
-    // 3D Wooden Letter Towers Configuration:
-    // Because flex-direction is column-reverse, index 0 drops first to the bottom,
-    // index 1 drops onto it in the middle, and index 2 lands on top — spelling the word top-to-bottom!
-    const kpCubeTowers = [
+    // Sequential Single-Tower Cube Drop Sequence (One word at a time, letter-by-letter drop, then disappear)
+    const kpSequenceWords = [
       {
-        lettersBottomToTop: ['T', 'S', 'G'], // Drops T -> S -> G (reads G-S-T top to bottom)
+        lettersBottomToTop: ['T', 'S', 'G'], // Drops T -> S -> G (spells GST top-to-bottom)
         serviceValue: 'GST Returns',
         label: 'GST Services'
       },
       {
-        lettersBottomToTop: ['X', 'A', 'T'], // Drops X -> A -> T (reads T-A-X top to bottom)
+        lettersBottomToTop: ['X', 'A', 'T'], // Drops X -> A -> T (spells TAX top-to-bottom)
         serviceValue: 'Consultancy Services Regarding Tax Savings',
         label: 'Tax Consultancy'
       },
       {
-        lettersBottomToTop: ['S', 'D', 'T'], // Drops S -> D -> T (reads T-D-S top to bottom)
+        lettersBottomToTop: ['S', 'D', 'T'], // Drops S -> D -> T (spells TDS top-to-bottom)
         serviceValue: 'TDS Filing Return',
         label: 'TDS Services'
       },
       {
-        lettersBottomToTop: ['R', 'T', 'I'], // Drops R -> T -> I (reads I-T-R top to bottom)
+        lettersBottomToTop: ['R', 'T', 'I'], // Drops R -> T -> I (spells ITR top-to-bottom)
         serviceValue: 'Income Tax Return',
         label: 'ITR Filing'
       }
     ];
 
-    const kpTowersWrapper = document.getElementById('kpTowersWrapper');
-    function renderCubeTowers() {
-      kpTowersWrapper.innerHTML = '';
-      let globalDelayStep = 0;
+    const pedestalEl = document.getElementById('kpSinglePedestal');
+    const stageLabelEl = document.getElementById('kpCurrentStageLabel');
+    let currentWordIdx = 0;
 
-      kpCubeTowers.forEach((tower) => {
-        const towerLink = document.createElement('a');
-        towerLink.href = '#contact';
-        towerLink.className = 'kp-word-tower';
-        towerLink.title = `Enquire about ${tower.label}`;
-        towerLink.onclick = () => selectService(tower.serviceValue);
+    function playNextWordStack() {
+      const item = kpSequenceWords[currentWordIdx];
+      stageLabelEl.innerText = `Tap Stack to Enquire • ${item.label}`;
+      pedestalEl.innerHTML = '';
 
-        tower.lettersBottomToTop.forEach((letter) => {
+      const tower = document.createElement('a');
+      tower.href = '#contact';
+      tower.className = 'kp-active-tower';
+      tower.title = `Enquire about ${item.label}`;
+      tower.onclick = () => selectService(item.serviceValue);
+      pedestalEl.appendChild(tower);
+
+      // Drop 1st letter (bottom), then 2nd letter (middle), then 3rd letter (top)
+      item.lettersBottomToTop.forEach((letter, idx) => {
+        setTimeout(() => {
           const cube = document.createElement('div');
-          cube.className = 'kp-wood-cube';
+          cube.className = 'kp-big-cube';
           cube.innerText = letter;
-          cube.style.animationDelay = `${globalDelayStep * 0.16}s`;
-          globalDelayStep++;
-          towerLink.appendChild(cube);
-        });
-
-        kpTowersWrapper.appendChild(towerLink);
+          tower.appendChild(cube);
+        }, idx * 450);
       });
+
+      // Hold completed word briefly so user can read/tap, then smoothly disappear and launch next word
+      setTimeout(() => {
+        tower.classList.add('fade-out');
+        setTimeout(() => {
+          currentWordIdx = (currentWordIdx + 1) % kpSequenceWords.length;
+          playNextWordStack();
+        }, 480);
+      }, 2400);
     }
-    function replayCubeTowers() {
-      renderCubeTowers();
-    }
-    renderCubeTowers();
+
+    playNextWordStack();
 
     // Complete Service Data
     const kpServicesData = [
