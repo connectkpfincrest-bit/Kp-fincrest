@@ -48,7 +48,7 @@
     }
     .kp-single-pedestal {
       max-width: 340px;
-      height: 335px;
+      height: 365px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -100,8 +100,31 @@
         inset 0 2px 3px rgba(243, 208, 120, 0.35),
         inset 0 -4px 8px rgba(0, 0, 0, 0.65);
       opacity: 0;
-      transform: translateY(-320px) rotate(-6deg) scale(0.92);
+      transform: translateY(-340px) rotate(-6deg) scale(0.92);
       animation: kpSingleCubeThrow 0.52s cubic-bezier(0.22, 1.32, 0.42, 1) forwards;
+    }
+    /* Proportional sizing for 5-letter (AUDIT) and 7-letter (PAYROLL) stacks */
+    .kp-active-tower.len-5 {
+      gap: 5px;
+    }
+    .kp-active-tower.len-5 .kp-big-cube {
+      width: 60px;
+      height: 60px;
+      font-size: 31px;
+      border-radius: 12px;
+      border-bottom-width: 4px;
+      border-right-width: 4px;
+    }
+    .kp-active-tower.len-7 {
+      gap: 4px;
+    }
+    .kp-active-tower.len-7 .kp-big-cube {
+      width: 44px;
+      height: 44px;
+      font-size: 23px;
+      border-radius: 10px;
+      border-bottom-width: 3px;
+      border-right-width: 3px;
     }
     .kp-active-tower:hover .kp-big-cube {
       border-color: #f3d078;
@@ -112,7 +135,7 @@
     @keyframes kpSingleCubeThrow {
       0% {
         opacity: 0;
-        transform: translateY(-320px) rotate(-8deg) scale(0.9);
+        transform: translateY(-340px) rotate(-8deg) scale(0.9);
       }
       62% {
         opacity: 1;
@@ -129,12 +152,22 @@
     @media (max-width: 640px) {
       .kp-single-pedestal {
         max-width: 300px;
-        height: 305px;
+        height: 335px;
       }
       .kp-big-cube {
         width: 80px;
         height: 80px;
         font-size: 40px;
+      }
+      .kp-active-tower.len-5 .kp-big-cube {
+        width: 54px;
+        height: 54px;
+        font-size: 27px;
+      }
+      .kp-active-tower.len-7 .kp-big-cube {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
       }
     }
 
@@ -379,11 +412,11 @@
     </div>
   </header>
 
-  <!-- Sequential Single-Tower Blue & Gold 3D Cube Stage (GST -> TAX -> TDS -> ITR) -->
-  <section class="kp-cubes-stage" aria-label="Taxation 3D Cube Drop Showcase">
+  <!-- Sequential Single-Tower Blue & Gold 3D Cube Stage -->
+  <section class="kp-cubes-stage" aria-label="Services 3D Cube Drop Showcase">
     <div class="max-w-md mx-auto text-center mb-3">
       <span id="kpCurrentStageLabel" class="text-[11px] uppercase tracking-[0.22em] text-amber-400 font-semibold">
-        Tap Stack to Enquire • GST
+        Tap Service to Enquire • GST
       </span>
     </div>
 
@@ -618,27 +651,47 @@
       mobileServicesIcon.classList.toggle('rotate-180');
     });
 
-    // Sequential Single-Tower Cube Drop Sequence (One word at a time, letter-by-letter drop, then disappear)
+    // Sequential Single-Tower Cube Drop Sequence (GST, TAX, TDS, ITR, PAYROLL, AUDIT, PF, ESIC)
     const kpSequenceWords = [
       {
         lettersBottomToTop: ['T', 'S', 'G'], // Drops T -> S -> G (spells GST top-to-bottom)
         serviceValue: 'GST Returns',
-        label: 'GST Services'
+        label: 'GST'
       },
       {
         lettersBottomToTop: ['X', 'A', 'T'], // Drops X -> A -> T (spells TAX top-to-bottom)
         serviceValue: 'Consultancy Services Regarding Tax Savings',
-        label: 'Tax Consultancy'
+        label: 'TAX'
       },
       {
         lettersBottomToTop: ['S', 'D', 'T'], // Drops S -> D -> T (spells TDS top-to-bottom)
         serviceValue: 'TDS Filing Return',
-        label: 'TDS Services'
+        label: 'TDS'
       },
       {
         lettersBottomToTop: ['R', 'T', 'I'], // Drops R -> T -> I (spells ITR top-to-bottom)
         serviceValue: 'Income Tax Return',
-        label: 'ITR Filing'
+        label: 'ITR'
+      },
+      {
+        lettersBottomToTop: ['L', 'L', 'O', 'R', 'Y', 'A', 'P'], // Drops L -> L -> O -> R -> Y -> A -> P (spells PAYROLL top-to-bottom)
+        serviceValue: 'Payroll Working',
+        label: 'PAYROLL'
+      },
+      {
+        lettersBottomToTop: ['T', 'I', 'D', 'U', 'A'], // Drops T -> I -> D -> U -> A (spells AUDIT top-to-bottom)
+        serviceValue: 'Tax Audit',
+        label: 'AUDIT'
+      },
+      {
+        lettersBottomToTop: ['F', 'P'], // Drops F -> P (spells PF top-to-bottom)
+        serviceValue: 'PF / ESIC Registration and Filing Returns',
+        label: 'PF'
+      },
+      {
+        lettersBottomToTop: ['C', 'I', 'S', 'E'], // Drops C -> I -> S -> E (spells ESIC top-to-bottom)
+        serviceValue: 'PF / ESIC Registration and Filing Returns',
+        label: 'ESIC'
       }
     ];
 
@@ -648,25 +701,30 @@
 
     function playNextWordStack() {
       const item = kpSequenceWords[currentWordIdx];
-      stageLabelEl.innerText = `Tap Stack to Enquire • ${item.label}`;
+      const len = item.lettersBottomToTop.length;
+      stageLabelEl.innerText = `Tap Service to Enquire • ${item.label}`;
       pedestalEl.innerHTML = '';
 
       const tower = document.createElement('a');
       tower.href = '#contact';
-      tower.className = 'kp-active-tower';
+      tower.className = `kp-active-tower len-${len}`;
       tower.title = `Enquire about ${item.label}`;
       tower.onclick = () => selectService(item.serviceValue);
       pedestalEl.appendChild(tower);
 
-      // Drop 1st letter (bottom), then 2nd letter (middle), then 3rd letter (top)
+      const stepDelay = len > 4 ? 260 : 420;
+
+      // Drop bottom letter first, stacking upward to spell the word top-to-bottom
       item.lettersBottomToTop.forEach((letter, idx) => {
         setTimeout(() => {
           const cube = document.createElement('div');
           cube.className = 'kp-big-cube';
           cube.innerText = letter;
           tower.appendChild(cube);
-        }, idx * 450);
+        }, idx * stepDelay);
       });
+
+      const totalDropDuration = (len - 1) * stepDelay + 1250;
 
       // Hold completed word briefly so user can read/tap, then smoothly disappear and launch next word
       setTimeout(() => {
@@ -675,7 +733,7 @@
           currentWordIdx = (currentWordIdx + 1) % kpSequenceWords.length;
           playNextWordStack();
         }, 480);
-      }, 2400);
+      }, totalDropDuration);
     }
 
     playNextWordStack();
